@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="stilo.css">
+    <title>Productos 2025 - Programación Web III</title>
+
+</head>
+
+<body>
+
+    <h1 class="header">PRODUCTOS 2025-PROGRAMACION WEB III</h1>
+    <h3>Integrantes:</h3>
+    <h5>Luna Ayala Fabio Augusto</h5>
+    <div id="product-container" class="container"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            fetch('https://dummyjson.com/products')
+                .then(res => res.json())
+                .then(data => {
+                    const allProducts = data.products;
+                    const container = document.getElementById('product-container');
+
+                    
+                    const filteredProducts = allProducts.filter(product => product.category === 'fragrances');
+
+                    allProducts.forEach(product => {
+                    //filteredProducts.forEach(product => {
+                        const productCard = document.createElement('div');
+                        productCard.className = 'product-card';
+
+                        if (product.thumbnail) {
+                            const img = document.createElement('img');
+                            img.src = product.thumbnail;
+                            img.alt = product.title;
+                            productCard.appendChild(img);
+                        }
+
+                        const title = document.createElement('h3');
+                        title.textContent = product.title;
+                        productCard.appendChild(title);
+
+                        const category = document.createElement('p');
+                        category.className = 'category';
+                        category.textContent = product.category;
+                        productCard.appendChild(category);
+
+                        const price = document.createElement('p');
+                        price.className = 'price';
+                        price.textContent = `Precio: $${product.price}`;
+                        productCard.appendChild(price);
+
+                        container.appendChild(productCard);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error al obtener los productos:', error);
+                    document.getElementById('product-container').innerHTML = '<p>Error al cargar los productos. Inténtelo de nuevo más tarde.</p>';
+                });
+        });
+    </script>
+
+</body>
+
+</html>
